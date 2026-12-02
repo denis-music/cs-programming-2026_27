@@ -31,14 +31,24 @@
             dgvStudenti = new DataGridView();
             btnNoviStudent = new Button();
             txtPretraga = new TextBox();
+            BrojIndeksa = new DataGridViewTextBoxColumn();
+            Ime = new DataGridViewTextBoxColumn();
+            Prezime = new DataGridViewTextBoxColumn();
+            Email = new DataGridViewTextBoxColumn();
+            DatumRodjenja = new DataGridViewTextBoxColumn();
+            Aktivan = new DataGridViewCheckBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvStudenti).BeginInit();
             SuspendLayout();
             // 
             // dgvStudenti
             // 
+            dgvStudenti.AllowUserToAddRows = false;
+            dgvStudenti.AllowUserToDeleteRows = false;
             dgvStudenti.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvStudenti.Columns.AddRange(new DataGridViewColumn[] { BrojIndeksa, Ime, Prezime, Email, DatumRodjenja, Aktivan });
             dgvStudenti.Location = new Point(12, 83);
             dgvStudenti.Name = "dgvStudenti";
+            dgvStudenti.ReadOnly = true;
             dgvStudenti.Size = new Size(776, 262);
             dgvStudenti.TabIndex = 0;
             // 
@@ -59,6 +69,45 @@
             txtPretraga.Size = new Size(496, 23);
             txtPretraga.TabIndex = 2;
             txtPretraga.TextChanged += txtPretraga_TextChanged;
+            // 
+            // BrojIndeksa
+            // 
+            BrojIndeksa.DataPropertyName = "BrojIndeksa";
+            BrojIndeksa.HeaderText = "Broj Indeksa";
+            BrojIndeksa.Name = "BrojIndeksa";
+            // 
+            // Ime
+            // 
+            Ime.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Ime.DataPropertyName = "Ime";
+            Ime.HeaderText = "Ime";
+            Ime.Name = "Ime";
+            // 
+            // Prezime
+            // 
+            Prezime.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Prezime.DataPropertyName = "Prezime";
+            Prezime.HeaderText = "Prezime";
+            Prezime.Name = "Prezime";
+            // 
+            // Email
+            // 
+            Email.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Email.DataPropertyName = "Email";
+            Email.HeaderText = "Email";
+            Email.Name = "Email";
+            // 
+            // DatumRodjenja
+            // 
+            DatumRodjenja.DataPropertyName = "DatumRodjenja";
+            DatumRodjenja.HeaderText = "DatumRodjenja";
+            DatumRodjenja.Name = "DatumRodjenja";
+            // 
+            // Aktivan
+            // 
+            Aktivan.DataPropertyName = "Aktivan";
+            Aktivan.HeaderText = "Aktivan";
+            Aktivan.Name = "Aktivan";
             // 
             // frmStudentiPretraga
             // 
@@ -81,5 +130,11 @@
         private DataGridView dgvStudenti;
         private Button btnNoviStudent;
         private TextBox txtPretraga;
+        private DataGridViewTextBoxColumn BrojIndeksa;
+        private DataGridViewTextBoxColumn Ime;
+        private DataGridViewTextBoxColumn Prezime;
+        private DataGridViewTextBoxColumn Email;
+        private DataGridViewTextBoxColumn DatumRodjenja;
+        private DataGridViewCheckBoxColumn Aktivan;
     }
 }

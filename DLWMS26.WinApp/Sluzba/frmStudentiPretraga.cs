@@ -19,6 +19,7 @@ namespace DLWMS26.WinApp.Sluzba
         public frmStudentiPretraga()
         {
             InitializeComponent();
+            dgvStudenti.AutoGenerateColumns = false;
         }
 
         private void frmStudentiPretraga_Load(object sender, EventArgs e)

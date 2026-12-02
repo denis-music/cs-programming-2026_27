@@ -1,5 +1,6 @@
 ﻿using DLWMS26.Data.Models;
 using DLWMS26.Servis;
+using DLWMS26.WinApp.Helpers;
 
 using System;
 using System.Collections.Generic;
@@ -14,7 +15,10 @@ namespace DLWMS26.WinApp.Sluzba
     public partial class frmStudentiNovi : Form
     {
 
-        StudentServis db = new StudentServis();
+        StudentServis studentServis = new StudentServis();
+        DrzavaServis drzavaServis = new DrzavaServis();
+        GradServis gradServis = new GradServis();
+        SpolServis spolServis = new SpolServis();
 
         public frmStudentiNovi()
         {
@@ -35,11 +39,35 @@ namespace DLWMS26.WinApp.Sluzba
             {
                 GenerisiBrojIndeksa();
                 GeneriLozinku();
+                //UcitajGradove();
+                UcitajDrzave();
+                UcitajSpolove();
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
             }
+        }
+
+        private void UcitajSpolove()
+        {
+            cmbSpol.DataSource = spolServis.GetAll();
+            cmbSpol.DisplayMember = "Naziv";
+            cmbSpol.ValueMember = "Id";
+        }
+
+        private void UcitajDrzave()
+        {
+            cmbDrzava.DataSource = drzavaServis.GetAll();
+            cmbDrzava.DisplayMember = "Naziv";
+            cmbDrzava.ValueMember = "Id";
+        }
+
+        private void UcitajGradove(int drzavaId)
+        {
+            cmbGrad.DataSource = gradServis.GetByDrzavaId(drzavaId);
+            cmbGrad.DisplayMember = "Naziv";
+            cmbGrad.ValueMember = "Id";
         }
 
         private void GeneriLozinku(int brojZnakova = 15)
@@ -62,7 +90,7 @@ namespace DLWMS26.WinApp.Sluzba
 
         private void GenerisiBrojIndeksa()
         {
-            var indeks = (db.GetPosljednjiId() + 1).ToString().PadLeft(4, '0');
+            var indeks = (studentServis.GetPosljednjiId() + 1).ToString().PadLeft(4, '0');
             txtBrojIndeksa.Text = $"IB{DateTime.Now.Year % 100}{indeks}";
         }
 
@@ -78,21 +106,46 @@ namespace DLWMS26.WinApp.Sluzba
 
         private void btnSacuvaj_Click(object sender, EventArgs e)
         {
-            var student = new Student
+            if (ValidanUnos())
             {
-                BrojIndeksa = txtBrojIndeksa.Text,
-                Ime = txtIme.Text,
-                Prezime = txtPrezime.Text,
-                Email = txtEmail.Text,
-                Lozinka = txtLozinka.Text,
-                DatumRodjenja = dtpDatumRodjenja.Value,
-                Slika = pbSlikaStudenta.Image,
-                Aktivan = cbAktivan.Checked
-            };
-            db.Add(student);
-            MessageBox.Show("Student je uspješno dodan.");
-            DialogResult = DialogResult.OK;
-            Close();
+                var student = new Student
+                {
+                    BrojIndeksa = txtBrojIndeksa.Text,
+                    Ime = txtIme.Text,
+                    Prezime = txtPrezime.Text,
+                    Email = txtEmail.Text,
+                    Lozinka = txtLozinka.Text,
+                    DatumRodjenja = dtpDatumRodjenja.Value,
+                    Slika = pbSlikaStudenta.Image,
+                    Aktivan = cbAktivan.Checked
+                };
+                studentServis.Add(student);
+                MessageBox.Show("Student je uspješno dodan.");
+                DialogResult = DialogResult.OK;
+                Close();
+            }
+        }
+
+        private bool ValidanUnos()
+        {
+            return Validator.ObaveznoPolje(txtIme, err)
+                && Validator.ObaveznoPolje(txtPrezime, err)
+                && Validator.ObaveznoPolje(txtBrojIndeksa, err)
+                && Validator.ObaveznoPolje(txtEmail, err)
+                && Validator.ObaveznoPolje(cmbGrad, err)
+                && Validator.ObaveznoPolje(cmbSpol, err)
+                && Validator.ObaveznoPolje(pbSlikaStudenta, err)
+                && Validator.ObaveznoPolje(txtLozinka, err);
+        }
+
+        private void cmbDrzava_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            UcitajGradove((cmbDrzava.SelectedItem as Drzava).Id);
+        }
+
+        private void pbSlikaStudenta_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

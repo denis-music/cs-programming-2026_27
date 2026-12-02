@@ -70,6 +70,15 @@ namespace DLWMS26.WinApp.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Obavezno polje.
+        /// </summary>
+        internal static string required_field {
+            get {
+                return ResourceManager.GetString("required_field", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Korisničko ime.
         /// </summary>
         internal static string user_name {

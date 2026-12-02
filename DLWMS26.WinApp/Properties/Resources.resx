@@ -120,6 +120,9 @@
   <data name="password" xml:space="preserve">
     <value>Lozinka</value>
   </data>
+  <data name="required_field" xml:space="preserve">
+    <value>Obavezno polje</value>
+  </data>
   <data name="user_name" xml:space="preserve">
     <value>Korisničko ime</value>
   </data>
