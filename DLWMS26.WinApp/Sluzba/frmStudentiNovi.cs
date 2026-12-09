@@ -19,10 +19,12 @@ namespace DLWMS26.WinApp.Sluzba
         DrzavaServis drzavaServis = new DrzavaServis();
         GradServis gradServis = new GradServis();
         SpolServis spolServis = new SpolServis();
-
-        public frmStudentiNovi()
+        private Student student;
+        
+        public frmStudentiNovi(Student ? odabraniStudent = null)
         {
             InitializeComponent();
+            student = odabraniStudent ?? new Student();
         }
 
         private void btnUcitajSliku_Click(object sender, EventArgs e)
@@ -37,11 +39,16 @@ namespace DLWMS26.WinApp.Sluzba
         {
             try
             {
-                GenerisiBrojIndeksa();
-                GeneriLozinku();
-                //UcitajGradove();
                 UcitajDrzave();
                 UcitajSpolove();
+                if (student.Id > 0)
+                    UcitajPodatkeOStudentu();
+                else
+                { 
+                    GenerisiBrojIndeksa();
+                    GeneriLozinku();
+                }
+                //UcitajGradove();
             }
             catch (Exception ex)
             {
@@ -49,25 +56,18 @@ namespace DLWMS26.WinApp.Sluzba
             }
         }
 
-        private void UcitajSpolove()
+        private void UcitajPodatkeOStudentu()
         {
-            cmbSpol.DataSource = spolServis.GetAll();
-            cmbSpol.DisplayMember = "Naziv";
-            cmbSpol.ValueMember = "Id";
-        }
-
-        private void UcitajDrzave()
-        {
-            cmbDrzava.DataSource = drzavaServis.GetAll();
-            cmbDrzava.DisplayMember = "Naziv";
-            cmbDrzava.ValueMember = "Id";
-        }
-
-        private void UcitajGradove(int drzavaId)
-        {
-            cmbGrad.DataSource = gradServis.GetByDrzavaId(drzavaId);
-            cmbGrad.DisplayMember = "Naziv";
-            cmbGrad.ValueMember = "Id";
+            pbSlikaStudenta.Image = student.Slika;
+            txtIme.Text = student.Ime;
+            txtPrezime.Text = student.Prezime;
+            txtBrojIndeksa.Text = student.BrojIndeksa;
+            cmbSpol.SelectedItem = student.Spol;
+            cmbGrad.SelectedItem = student.Grad;          
+            txtEmail.Text = student.Email;
+            txtLozinka.Text = student.Lozinka;
+            dtpDatumRodjenja.Value = student.DatumRodjenja;
+            cbAktivan.Checked = student.Aktivan;
         }
 
         private void GeneriLozinku(int brojZnakova = 15)
@@ -108,19 +108,44 @@ namespace DLWMS26.WinApp.Sluzba
         {
             if (ValidanUnos())
             {
-                var student = new Student
-                {
-                    BrojIndeksa = txtBrojIndeksa.Text,
-                    Ime = txtIme.Text,
-                    Prezime = txtPrezime.Text,
-                    Email = txtEmail.Text,
-                    Lozinka = txtLozinka.Text,
-                    DatumRodjenja = dtpDatumRodjenja.Value,
-                    Slika = pbSlikaStudenta.Image,
-                    Aktivan = cbAktivan.Checked
-                };
-                studentServis.Add(student);
-                MessageBox.Show("Student je uspješno dodan.");
+                var spol = cmbSpol.SelectedItem as Spol;
+                var grad = cmbGrad.SelectedItem as Grad;
+                var drzava = cmbDrzava.SelectedItem as Drzava;
+
+               
+                    student.Ime = txtIme.Text;
+                    student.Prezime = txtPrezime.Text;
+                    student.BrojIndeksa = txtBrojIndeksa.Text;
+                    student.Spol = spol;
+                    student.SpolId = spol.Id;
+                    student.Grad = grad;
+                    student.GradId = grad.Id;                    
+                    student.Email = txtEmail.Text;
+                    student.Lozinka = txtLozinka.Text;
+                    student.DatumRodjenja = dtpDatumRodjenja.Value;
+                    student.Slika = pbSlikaStudenta.Image;
+                    student.Aktivan = cbAktivan.Checked;
+
+                string poruka = $"Student je uspješno" +
+                    $"{(student.Id == 0 ?  " dodat" : " ažuriran")}";
+
+                poruka = $"Student je uspješno " +
+                    $"{(student.Id == 0 
+                    ? Resursi.GetString(Kljucevi.Added).ToLower() 
+                    : Resursi.GetString(Kljucevi.Updated).ToLower())}";
+
+
+                if (student.Id == 0)
+                    studentServis.Add(student);
+                else
+                    studentServis.Update(student);
+
+                MessageBox.Show(poruka, 
+                    Resursi.GetString(Kljucevi.Information), 
+                    MessageBoxButtons.OK, 
+                    MessageBoxIcon.Information
+                    );
+
                 DialogResult = DialogResult.OK;
                 Close();
             }
@@ -146,6 +171,39 @@ namespace DLWMS26.WinApp.Sluzba
         private void pbSlikaStudenta_Click(object sender, EventArgs e)
         {
 
+        }
+        private void UcitajSpolove()
+        {
+            cmbSpol.UcitajPodatke(spolServis.GetAll());
+            //cmbSpol.DataSource = spolServis.GetAll();
+            //cmbSpol.DisplayMember = "Naziv";
+            //cmbSpol.ValueMember = "Id";
+        }
+
+        private void UcitajDrzave()
+        {
+            cmbDrzava.UcitajPodatke(drzavaServis.GetAll());
+            //cmbDrzava.DataSource = drzavaServis.GetAll();
+            //cmbDrzava.DisplayMember = "Naziv";
+            //cmbDrzava.ValueMember = "Id";
+        }
+
+        private void UcitajGradove(int drzavaId)
+        {
+            cmbGrad.UcitajPodatke(gradServis.GetByDrzavaId(drzavaId));
+            //cmbGrad.DataSource = gradServis.GetByDrzavaId(drzavaId);
+            //cmbGrad.DisplayMember = "Naziv";
+            //cmbGrad.ValueMember = "Id";
+        }
+    }
+
+    public static class Extents
+    {
+        public static void UcitajPodatke<T>(this ComboBox cmb, List<T> dataSource, string valueMember = "Id", string displayMember = "Naziv")
+        {
+            cmb.DataSource = dataSource;
+            cmb.DisplayMember = displayMember;
+            cmb.ValueMember = valueMember;
         }
     }
 }

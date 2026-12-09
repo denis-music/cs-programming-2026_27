@@ -18,7 +18,25 @@ namespace DLWMS26.Servis
             student.Id = GetPosljednjiId() + 1;
             studenti.Add(student);
         }
-
+        public void Update(Student student)
+        {
+            var postojeciStudent = studenti.Find(s => s.Id == student.Id);
+            if (postojeciStudent != null)
+            {
+                postojeciStudent.Ime = student.Ime;
+                postojeciStudent.Prezime = student.Prezime;
+                postojeciStudent.BrojIndeksa = student.BrojIndeksa;
+                postojeciStudent.Spol = student.Spol;
+                postojeciStudent.SpolId = student.SpolId;
+                postojeciStudent.Grad = student.Grad;
+                postojeciStudent.GradId = student.GradId;
+                postojeciStudent.Email = student.Email;
+                postojeciStudent.Lozinka = student.Lozinka;
+                postojeciStudent.DatumRodjenja = student.DatumRodjenja;
+                postojeciStudent.Slika = student.Slika;
+                postojeciStudent.Aktivan = student.Aktivan;
+            }
+        }
         public int GetPosljednjiId() {
             return studenti.Max(s => s.Id);
         }

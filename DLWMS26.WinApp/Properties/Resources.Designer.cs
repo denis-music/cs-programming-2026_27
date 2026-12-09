@@ -61,6 +61,24 @@ namespace DLWMS26.WinApp.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Dodat.
+        /// </summary>
+        internal static string added {
+            get {
+                return ResourceManager.GetString("added", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Informacija.
+        /// </summary>
+        internal static string information {
+            get {
+                return ResourceManager.GetString("information", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Lozinka.
         /// </summary>
         internal static string password {
@@ -75,6 +93,15 @@ namespace DLWMS26.WinApp.Properties {
         internal static string required_field {
             get {
                 return ResourceManager.GetString("required_field", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Promijenjen.
+        /// </summary>
+        internal static string updated {
+            get {
+                return ResourceManager.GetString("updated", resourceCulture);
             }
         }
         

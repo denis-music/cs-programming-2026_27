@@ -29,14 +29,14 @@
         private void InitializeComponent()
         {
             dgvStudenti = new DataGridView();
-            btnNoviStudent = new Button();
-            txtPretraga = new TextBox();
             BrojIndeksa = new DataGridViewTextBoxColumn();
             Ime = new DataGridViewTextBoxColumn();
             Prezime = new DataGridViewTextBoxColumn();
             Email = new DataGridViewTextBoxColumn();
             DatumRodjenja = new DataGridViewTextBoxColumn();
             Aktivan = new DataGridViewCheckBoxColumn();
+            btnNoviStudent = new Button();
+            txtPretraga = new TextBox();
             ((System.ComponentModel.ISupportInitialize)dgvStudenti).BeginInit();
             SuspendLayout();
             // 
@@ -49,8 +49,55 @@
             dgvStudenti.Location = new Point(12, 83);
             dgvStudenti.Name = "dgvStudenti";
             dgvStudenti.ReadOnly = true;
+            dgvStudenti.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvStudenti.Size = new Size(776, 262);
             dgvStudenti.TabIndex = 0;
+            dgvStudenti.CellContentClick += dgvStudenti_CellContentClick;
+            // 
+            // BrojIndeksa
+            // 
+            BrojIndeksa.DataPropertyName = "BrojIndeksa";
+            BrojIndeksa.HeaderText = "Broj Indeksa";
+            BrojIndeksa.Name = "BrojIndeksa";
+            BrojIndeksa.ReadOnly = true;
+            // 
+            // Ime
+            // 
+            Ime.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Ime.DataPropertyName = "Ime";
+            Ime.HeaderText = "Ime";
+            Ime.Name = "Ime";
+            Ime.ReadOnly = true;
+            // 
+            // Prezime
+            // 
+            Prezime.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Prezime.DataPropertyName = "Prezime";
+            Prezime.HeaderText = "Prezime";
+            Prezime.Name = "Prezime";
+            Prezime.ReadOnly = true;
+            // 
+            // Email
+            // 
+            Email.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Email.DataPropertyName = "Email";
+            Email.HeaderText = "Email";
+            Email.Name = "Email";
+            Email.ReadOnly = true;
+            // 
+            // DatumRodjenja
+            // 
+            DatumRodjenja.DataPropertyName = "DatumRodjenja";
+            DatumRodjenja.HeaderText = "DatumRodjenja";
+            DatumRodjenja.Name = "DatumRodjenja";
+            DatumRodjenja.ReadOnly = true;
+            // 
+            // Aktivan
+            // 
+            Aktivan.DataPropertyName = "Aktivan";
+            Aktivan.HeaderText = "Aktivan";
+            Aktivan.Name = "Aktivan";
+            Aktivan.ReadOnly = true;
             // 
             // btnNoviStudent
             // 
@@ -69,45 +116,6 @@
             txtPretraga.Size = new Size(496, 23);
             txtPretraga.TabIndex = 2;
             txtPretraga.TextChanged += txtPretraga_TextChanged;
-            // 
-            // BrojIndeksa
-            // 
-            BrojIndeksa.DataPropertyName = "BrojIndeksa";
-            BrojIndeksa.HeaderText = "Broj Indeksa";
-            BrojIndeksa.Name = "BrojIndeksa";
-            // 
-            // Ime
-            // 
-            Ime.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Ime.DataPropertyName = "Ime";
-            Ime.HeaderText = "Ime";
-            Ime.Name = "Ime";
-            // 
-            // Prezime
-            // 
-            Prezime.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Prezime.DataPropertyName = "Prezime";
-            Prezime.HeaderText = "Prezime";
-            Prezime.Name = "Prezime";
-            // 
-            // Email
-            // 
-            Email.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Email.DataPropertyName = "Email";
-            Email.HeaderText = "Email";
-            Email.Name = "Email";
-            // 
-            // DatumRodjenja
-            // 
-            DatumRodjenja.DataPropertyName = "DatumRodjenja";
-            DatumRodjenja.HeaderText = "DatumRodjenja";
-            DatumRodjenja.Name = "DatumRodjenja";
-            // 
-            // Aktivan
-            // 
-            Aktivan.DataPropertyName = "Aktivan";
-            Aktivan.HeaderText = "Aktivan";
-            Aktivan.Name = "Aktivan";
             // 
             // frmStudentiPretraga
             // 

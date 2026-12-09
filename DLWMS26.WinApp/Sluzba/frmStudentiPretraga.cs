@@ -1,5 +1,6 @@
 ﻿using DLWMS26.Data.Models;
 using DLWMS26.Servis;
+using DLWMS26.WinApp.Helpers;
 
 using System;
 using System.Collections.Generic;
@@ -20,6 +21,8 @@ namespace DLWMS26.WinApp.Sluzba
         {
             InitializeComponent();
             dgvStudenti.AutoGenerateColumns = false;
+
+            Resursi.PromijeniJezik(Aplikacija.PodrazumijevaniJezik);
         }
 
         private void frmStudentiPretraga_Load(object sender, EventArgs e)
@@ -52,12 +55,29 @@ namespace DLWMS26.WinApp.Sluzba
         private void txtPretraga_TextChanged(object sender, EventArgs e)
         {
             string filter = txtPretraga.Text.ToLower();//G => g
-            var rezultatPretrage = db.GetAll()
-                .Where(s => s.Ime.ToLower().Contains(filter) ||
-                            s.Prezime.ToLower().Contains(filter) ||
-                            s.BrojIndeksa.ToLower().Contains(filter)).ToList();
+                                                       //var rezultatPretrage = db.GetAll()
+                                                       //    .Where(s => s.Ime.ToLower().Contains(filter) ||
+                                                       //                s.Prezime.ToLower().Contains(filter) ||
+                                                       //                s.BrojIndeksa.ToLower().Contains(filter)).ToList();
+
+            var rezultatPretrage = (from student in db.GetAll()
+                                   where student.Ime.ToLower().Contains(filter) ||
+                                         student.Prezime.ToLower().Contains(filter) ||
+                                         student.BrojIndeksa.ToLower().Contains(filter)
+                                   select student).ToList();
+
             UcitajStudente(rezultatPretrage);
 
+        }
+
+        private void dgvStudenti_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            var odabraniStudent = dgvStudenti.SelectedRows[0].DataBoundItem as Student;
+            if(odabraniStudent != null)
+            {
+                var frmEditovanje = new frmStudentiNovi(odabraniStudent);
+                frmEditovanje.ShowDialog();
+            }
         }
     }
 }

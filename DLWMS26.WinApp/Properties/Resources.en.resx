@@ -117,11 +117,20 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="added" xml:space="preserve">
+    <value>Added</value>
+  </data>
+  <data name="information" xml:space="preserve">
+    <value>Information</value>
+  </data>
   <data name="password" xml:space="preserve">
     <value>Password</value>
   </data>
   <data name="required_field" xml:space="preserve">
     <value>Required field</value>
+  </data>
+  <data name="updated" xml:space="preserve">
+    <value>Updated</value>
   </data>
   <data name="user_name" xml:space="preserve">
     <value>User name</value>
