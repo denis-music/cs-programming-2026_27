@@ -171,9 +171,10 @@ namespace DLWMS26.WinApp
 
     public class HourlyUnits
     {
-        public { get; set; }
-        public string relative_humiditstring time { get; set; }
-        public string temperature_2m y_2m { get; set; }
+      //  public { get; set; }
+        public string relative_humidity_2m { get; set; }
+        public string time { get; set; }
+        public string temperature_2m { get; set; }
         public string wind_speed_10m { get; set; }
     }
 

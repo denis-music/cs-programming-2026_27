@@ -29,14 +29,15 @@
         private void InitializeComponent()
         {
             dgvStudenti = new DataGridView();
+            btnNoviStudent = new Button();
+            txtPretraga = new TextBox();
             BrojIndeksa = new DataGridViewTextBoxColumn();
             Ime = new DataGridViewTextBoxColumn();
             Prezime = new DataGridViewTextBoxColumn();
             Email = new DataGridViewTextBoxColumn();
             DatumRodjenja = new DataGridViewTextBoxColumn();
             Aktivan = new DataGridViewCheckBoxColumn();
-            btnNoviStudent = new Button();
-            txtPretraga = new TextBox();
+            Polozeni = new DataGridViewButtonColumn();
             ((System.ComponentModel.ISupportInitialize)dgvStudenti).BeginInit();
             SuspendLayout();
             // 
@@ -45,7 +46,7 @@
             dgvStudenti.AllowUserToAddRows = false;
             dgvStudenti.AllowUserToDeleteRows = false;
             dgvStudenti.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvStudenti.Columns.AddRange(new DataGridViewColumn[] { BrojIndeksa, Ime, Prezime, Email, DatumRodjenja, Aktivan });
+            dgvStudenti.Columns.AddRange(new DataGridViewColumn[] { BrojIndeksa, Ime, Prezime, Email, DatumRodjenja, Aktivan, Polozeni });
             dgvStudenti.Location = new Point(12, 83);
             dgvStudenti.Name = "dgvStudenti";
             dgvStudenti.ReadOnly = true;
@@ -53,6 +54,24 @@
             dgvStudenti.Size = new Size(776, 262);
             dgvStudenti.TabIndex = 0;
             dgvStudenti.CellContentClick += dgvStudenti_CellContentClick;
+            // 
+            // btnNoviStudent
+            // 
+            btnNoviStudent.Location = new Point(702, 54);
+            btnNoviStudent.Name = "btnNoviStudent";
+            btnNoviStudent.Size = new Size(86, 23);
+            btnNoviStudent.TabIndex = 1;
+            btnNoviStudent.Text = "Novi student";
+            btnNoviStudent.UseVisualStyleBackColor = true;
+            btnNoviStudent.Click += btnNoviStudent_Click;
+            // 
+            // txtPretraga
+            // 
+            txtPretraga.Location = new Point(12, 54);
+            txtPretraga.Name = "txtPretraga";
+            txtPretraga.Size = new Size(496, 23);
+            txtPretraga.TabIndex = 2;
+            txtPretraga.TextChanged += txtPretraga_TextChanged;
             // 
             // BrojIndeksa
             // 
@@ -99,23 +118,13 @@
             Aktivan.Name = "Aktivan";
             Aktivan.ReadOnly = true;
             // 
-            // btnNoviStudent
+            // Polozeni
             // 
-            btnNoviStudent.Location = new Point(702, 54);
-            btnNoviStudent.Name = "btnNoviStudent";
-            btnNoviStudent.Size = new Size(86, 23);
-            btnNoviStudent.TabIndex = 1;
-            btnNoviStudent.Text = "Novi student";
-            btnNoviStudent.UseVisualStyleBackColor = true;
-            btnNoviStudent.Click += btnNoviStudent_Click;
-            // 
-            // txtPretraga
-            // 
-            txtPretraga.Location = new Point(12, 54);
-            txtPretraga.Name = "txtPretraga";
-            txtPretraga.Size = new Size(496, 23);
-            txtPretraga.TabIndex = 2;
-            txtPretraga.TextChanged += txtPretraga_TextChanged;
+            Polozeni.HeaderText = "Polozeni";
+            Polozeni.Name = "Polozeni";
+            Polozeni.ReadOnly = true;
+            Polozeni.Text = "Polozeni";
+            Polozeni.UseColumnTextForButtonValue = true;
             // 
             // frmStudentiPretraga
             // 
@@ -144,5 +153,6 @@
         private DataGridViewTextBoxColumn Email;
         private DataGridViewTextBoxColumn DatumRodjenja;
         private DataGridViewCheckBoxColumn Aktivan;
+        private DataGridViewButtonColumn Polozeni;
     }
 }

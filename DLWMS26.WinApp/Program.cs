@@ -16,7 +16,7 @@ namespace DLWMS26.WinApp
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
 
-            Form startnaForma = new Form1();
+            Form startnaForma = new frmStudentiPretraga();
             //Osoba osoba = new Student();
             Application.Run(startnaForma);
         }

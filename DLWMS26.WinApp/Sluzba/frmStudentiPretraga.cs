@@ -29,12 +29,20 @@ namespace DLWMS26.WinApp.Sluzba
         {
             try
             {
-                UcitajStudente();
+                TestirajKomunikacijuSaBazom();
+                //UcitajStudente();
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
             }
+        }
+
+        private void TestirajKomunikacijuSaBazom()
+        {
+            DLWMSDbContext db = new DLWMSDbContext();
+            var predmeti = db.Predmeti.ToList();
+            MessageBox.Show($"U bazi dostupno {predmeti.Count} predmeta");
         }
 
         private void UcitajStudente(List<Student> studenti = null)
@@ -75,8 +83,13 @@ namespace DLWMS26.WinApp.Sluzba
             var odabraniStudent = dgvStudenti.SelectedRows[0].DataBoundItem as Student;
             if(odabraniStudent != null)
             {
-                var frmEditovanje = new frmStudentiNovi(odabraniStudent);
-                frmEditovanje.ShowDialog();
+                Form forma = null;
+
+                if(e.ColumnIndex==6)
+                    forma = new frmStudentiPredmeti(odabraniStudent);
+                else 
+                    forma = new frmStudentiNovi(odabraniStudent);
+                forma.ShowDialog();
             }
         }
     }
